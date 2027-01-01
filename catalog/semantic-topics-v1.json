@@ -1,0 +1,8 @@
+{
+  "dim": 384,
+  "rows": 68,
+  "rowHash": "dd3aff1078f020dd4f8d6016404a4ddd582136ff278bbe5140f9ae4ee6683963",
+  "sha256": "468c12b25ec2ad96651d516d3b2a41261a20e005e57c1d854180e4c393a0267d",
+  "sourceSha256": "7403b4a7913f3a8a32caa4892c3c203c59dbd31fe4fb47e47249968f2c3e0db5",
+  "encoding": "E5 passage embeddings of existing module descriptions; recall prior only, no authored replacement instructions."
+}

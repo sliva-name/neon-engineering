@@ -1,0 +1,9 @@
+{
+  "commit": "e2eb000e197242a632f20c4933ec8b490c867e8d",
+  "rows": 2513,
+  "dim": 384,
+  "rowHash": "af62ff3643026aa04434e89a1c8b9eb6e642f4d10c7496d2fa008321a5b6f3d9",
+  "sha256": "51125134d6bc7d6ffc4285103d28412660b8bf5c99ecc9196441c81e81662571",
+  "model": "same pinned multilingual E5 as semantic-v1.json",
+  "encoding": "title + description, normalized float32 little endian"
+}

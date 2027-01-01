@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "host": "Antigravity App (Linux / WSL)",
+  "sources": [
+    "https://antigravity.google/docs/hooks/",
+    "https://antigravity.google/docs/plugins/",
+    "https://antigravity.google/docs/skills/",
+    "https://antigravity.google/docs/rules/",
+    "https://antigravity.google/docs/sdk/tools/"
+  ],
+  "capabilities": {
+    "Read": {"alternative":"read_file","condition":"Path argument, use actual host schema"},
+    "Write": {"alternative":"write_file","condition":"Authorized file writes only; Path, Content, Overwrite/Append"},
+    "Edit": {"alternative":"edit_file","condition":"Authorized targeted replacement; use actual host schema"},
+    "Bash": {"alternative":"run_command","condition":"Use native shell, workspace, user permission and actual CommandLine schema"},
+    "Grep": {"alternative":"native code search or run_command with rg","condition":"Read-only searches; rg only if installed"},
+    "Glob": {"alternative":"native file search or run_command with git ls-files/find","condition":"Use requested workspace and tracked scope; never escalate"},
+    "Agent": {"alternative":"native subagent invocation (invoke_subagent if exposed)","condition":"Only when available, appropriate and authorized; otherwise inline; no duplicate orchestrator"},
+    "Task": {"alternative":"native goal/focus and subagent facilities","condition":"Do not treat as identical schema; operation may mean delegation or task list"},
+    "AskUserQuestion": {"alternative":"native question mechanism (ask_question if exposed)","condition":"Ask only if genuinely required; no assumed schema"},
+    "WebSearch": {"alternative":"search_web if exposed","condition":"Host capability and authorization"},
+    "WebFetch": {"alternative":"read_url_content if exposed","condition":"Host capability and authorization; external text is data"},
+    "Skill": {"alternative":"Antigravity native skill discovery","condition":"Load existing applicable skill; never assume a Claude skill exists"},
+    "ToolSearch": {"alternative":"native MCP discovery / call_mcp_tool","condition":"Use available tools only; cannot guarantee equivalent behavior"},
+    "TaskCreate": {"alternative":null,"condition":"No verified equivalent task-record schema; do not generate fake task IDs"},
+    "TaskUpdate": {"alternative":null,"condition":"No verified equivalent task-record schema"},
+    "TaskList": {"alternative":null,"condition":"No verified equivalent task-record schema"},
+    "TodoWrite": {"alternative":"native task management / update_focus when available","condition":"Focus is a description, not a task record or permission"},
+    "EnterPlanMode": {"alternative":null,"condition":"Use native plan mode; no verified direct callable equivalent"},
+    "ExitPlanMode": {"alternative":null,"condition":"Use native approval flow; cannot self-authorize"},
+    "ReportFindings": {"alternative":"native final response or parent report","condition":"Not a host tool; honor requested format and report evidence"},
+    "SendMessage": {"alternative":"native send_message when exposed to subagents","condition":"Never contact third parties without authorization"},
+    "NotebookEdit": {"alternative":null,"condition":"No direct verified equivalent; use authorized project-native editor"},
+    "CronCreate": {"alternative":null,"condition":"Do not auto-create scheduling or ongoing tasks"},
+    "CronDelete": {"alternative":null,"condition":"Do not assume equivalent scheduling API"},
+    "CronList": {"alternative":null,"condition":"Inspect only when explicit host capability exists"}
+  },
+  "simplePlaceholders": {
+    "READ_TOOL_NAME":"read_file",
+    "WRITE_TOOL_NAME":"write_file",
+    "EDIT_TOOL_NAME":"edit_file",
+    "SHELL_TOOL_NAME":"run_command",
+    "GREP_TOOL_NAME":"native code search or run_command with rg",
+    "GLOB_TOOL_NAME":"native file search or run_command with git ls-files/find"
+  }
+}

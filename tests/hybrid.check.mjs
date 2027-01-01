@@ -1,0 +1,36 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import crypto from 'node:crypto';
+import {spawnSync} from 'node:child_process';
+const base=fs.mkdtempSync(path.join(os.tmpdir(),'neon-hybrid-check-'));
+process.env.NEON_NATIVE_SELECTION='1';process.env.NEON_NATIVE_STATE_DIR=path.join(base,'native');process.env.XDG_CACHE_HOME=path.join(base,'cache');
+const {readConversation,sourcePage,sha}=await import('../scripts/native-select.mjs');
+const {route,report}=await import('../scripts/router.mjs');
+const {consultation}=await import('../scripts/guided.mjs');
+const run=(file,data)=>{const a=spawnSync(process.execPath,[file],{encoding:'utf8',input:data,timeout:14000,env:process.env});assert.equal(a.status,0,a.stderr);return a.stdout.trim().split('\n').map(JSON.parse);};
+const invoke=(event)=>run('scripts/native-hook.mjs',JSON.stringify(event)+'\n')[0];
+const rpc=(name,args)=>run('scripts/focus-server.mjs',JSON.stringify({jsonrpc:'2.0',id:1,method:'tools/call',params:{name,arguments:args}})+'\n')[0].result;
+const cn=crypto.randomUUID(), input='Проведи независимое ревью кода и оцени достижимость потенциальных дефектов. Проверь контракт между API и базой данных после таймаута COMMIT. Режим read-only: не изменяй файлы. Ответ только JSON.';
+const evt=(hookEventName,extra={})=>({hookEventName,conversationId:cn,rootConversationId:cn,lastUserInput:input,invocationNum:0,...extra});
+try{
+ const guidance=route(evt('PreInvocation'),path.join(base,'router'));const packet=invoke(evt('PreInvocation'));
+ assert.match(JSON.stringify(guidance),/neon_native_select_context/);assert.match(JSON.stringify(packet),/neon_native_select_context/);
+ assert.equal((invoke(evt('PreInvocation')).injectSteps||[]).length,0);
+ const state=readConversation(cn); assert(state.globalReadOnly); assert(state.offered.length>0);
+ const id=state.offered.find(i=>['K0826','K0831','K2370','K0050','K0832','K2270'].includes(i));assert(id,state.offered.join(','));
+ const evidence=Object.keys(state.frameMap).find(k=>state.frameMap[k].includes(id));assert(evidence);
+ const intent={goal:'audit',mode:'inspect',scope:'local',skills:['neon-api','neon-db'],methods:['api-unknown-outcome','db-commit-ambiguity'],output:'json'};
+ const args={receipt:state.ticket,selections:[{id,evidence:[evidence],scope:'read'}],intent,toolSummary:'Review contracts'};
+ const result=rpc('neon_native_select_context',args);
+ assert.equal(result.isError,false);assert.equal(result.content.length,2);
+ assert.match(result.content[0].text,/Return valid JSON/);assert.match(result.content[0].text,/disconnect before commit/);
+ const pages=JSON.parse(result.content[1].text);assert.equal(pages.items.length,1,JSON.stringify(pages));assert.equal(sha(pages.items[0].body),pages.items[0].sha256);assert.equal(pages.items[0].body,sourcePage(id).body);
+ const toolCall={name:'mcp_neon-engineering_focus_neon_native_select_context',id:'combined',args};
+ route(evt('PreToolUse',{toolCall}),path.join(base,'router'));route(evt('PostToolUse',{toolCall,result}),path.join(base,'router'));invoke(evt('PostToolUse',{toolCall,result}));
+ const r=report(path.join(base,'router'))[0];assert.equal(r.guidance.result,'exact-mcp-body');assert.deepEqual(r.guidance.methods,intent.methods);assert.equal(r.semantic.intent.goal,'audit');
+ assert.equal(route(evt('PreToolUse',{toolCall:{name:'write_file',args:{Path:'x'}}}),path.join(base,'router')).decision,'deny');
+ const again=rpc('neon_native_select_context',args);assert.equal(again.content.length,1);assert.equal(JSON.parse(again.content[0].text).reason,'already-used');
+ assert.deepEqual(route(evt('Stop'),path.join(base,'router')),{});assert.deepEqual(invoke(evt('Stop')),{});
+ console.log('PASS combined MCP: legacy checks, full page SHA-256, one receipt, observed consultation, read-only guard, nonblocking Stop');
+ const tiny=crypto.randomUUID();assert.deepEqual(invoke({hookEventName:'PreInvocation',conversationId:tiny,lastUserInput:'9 + 12'}),{});console.log('PASS trivial prompt: no selection packet');
+ const bad=rpc('neon_native_select_context',{receipt:'fake',selections:[],intent});assert.equal(bad.content.length,1);assert.equal(JSON.parse(bad.content[0].text).reason,'stale-receipt');console.log('PASS invalid receipt cannot expose old or new guidance');
+}finally{fs.rmSync(base,{recursive:true,force:true});}

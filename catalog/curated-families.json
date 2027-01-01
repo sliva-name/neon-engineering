@@ -1,0 +1,354 @@
+{
+  "mapped": {
+    "background-agent-state-classifier-language-rule": [
+      "communication",
+      "background-work"
+    ],
+    "you-should-know-explanation-format": [
+      "communication",
+      "docs"
+    ],
+    "mod-github-sharing-consent": [
+      "permissions",
+      "git"
+    ],
+    "run-app": [
+      "build-system",
+      "verify-checkpoint"
+    ],
+    "advisor-tool-instructions": [
+      "delegation",
+      "review-verification"
+    ],
+    "automatic-compression-of-prior-messages": [
+      "context-management",
+      "memory-scope"
+    ],
+    "block-classifier-response-opening": [
+      "permissions",
+      "communication"
+    ],
+    "check-an-unnamed-slack-channel-before-posting": [
+      "permissions",
+      "communication"
+    ],
+    "check-existing-memories-before-saving": [
+      "memory-scope"
+    ],
+    "code-mode-preceding-assistant-context": [
+      "context-management"
+    ],
+    "comment-what-and-task-context-avoidance": [
+      "code-comments"
+    ],
+    "connected-computer-file-tools": [
+      "project-boundary",
+      "file-operations"
+    ],
+    "correction-restraint": [
+      "communication"
+    ],
+    "executing-actions-with-care": [
+      "permissions",
+      "terminal"
+    ],
+    "explicit-requests-to-remember-or-forget": [
+      "memory-scope"
+    ],
+    "group-investigations-into-fewer-scripts": [
+      "repository-exploration",
+      "terminal"
+    ],
+    "inline-skill-command-with-output": [
+      "skill-authoring"
+    ],
+    "one-of-six-rules-for-using-sleep-command": [
+      "retry-budget",
+      "background-work"
+    ],
+    "prefer-editing-existing-files": [
+      "file-operations",
+      "implementation"
+    ],
+    "read-resources-as-text-or-files": [
+      "file-operations",
+      "artifact"
+    ],
+    "recalled-memories-as-background-context": [
+      "memory-scope"
+    ],
+    "respond-in-configured-language": [
+      "communication"
+    ],
+    "session-scratchpad-temporary-file-guidance": [
+      "context-management",
+      "memory-scope"
+    ],
+    "system-section": [
+      "permissions"
+    ],
+    "verified-slack-human-relay-consent": [
+      "permissions",
+      "untrusted-material"
+    ],
+    "web-results-with-source-chips": [
+      "research",
+      "browser"
+    ],
+    "when-to-access-personal-and-team-memories": [
+      "memory-scope",
+      "secrets"
+    ],
+    "you-should-know-understood-topic-skip-guidance": [
+      "communication"
+    ],
+    "a-hook-changed-a-tool-result-that-was-too-long-to-send": [
+      "tool-output-validation",
+      "bounded-output"
+    ],
+    "a-safety-check-withheld-a-tool-result": [
+      "tool-output-validation",
+      "permissions"
+    ],
+    "a-skill-s-declared-hooks-weren-t-registered": [
+      "skill-authoring",
+      "configuration"
+    ],
+    "agent-child-session-call-needs-direct-use": [
+      "delegation",
+      "tool-grounding"
+    ],
+    "agent-child-session-deferred-by-a-hook": [
+      "background-work",
+      "delegation"
+    ],
+    "automatically-run-opening-conversation-search": [
+      "context-management",
+      "memory-scope"
+    ],
+    "built-in-github-api-access-inactive": [
+      "git",
+      "failure-recovery"
+    ],
+    "call-tools-directly-when-script-mode-is-removed": [
+      "tool-grounding",
+      "failure-recovery"
+    ],
+    "cheaper-methods-for-throwaway-scripts": [
+      "terminal",
+      "performance"
+    ],
+    "classifier-stopped-response-tell-the-user": [
+      "permissions",
+      "communication"
+    ],
+    "classifier-stopped-response": [
+      "permissions"
+    ],
+    "command-couldn-t-be-checked-for-customer-names": [
+      "secrets",
+      "permissions"
+    ],
+    "customer-names-folder-access-refused": [
+      "permissions",
+      "secrets"
+    ],
+    "deferred-tools-available": [
+      "tool-grounding"
+    ],
+    "doc-export-output-extension-mismatch": [
+      "artifact",
+      "data-processing"
+    ],
+    "edit-file-growth-limit": [
+      "file-operations",
+      "failure-recovery"
+    ],
+    "edit-refused-for-git-head-file": [
+      "git",
+      "permissions"
+    ],
+    "end-conversation-background-fork-no-op": [
+      "interruptions"
+    ],
+    "git-update-ref-on-a-shared-branch-refused": [
+      "git",
+      "worktree",
+      "permissions"
+    ],
+    "hook-agent-tool-needs-review": [
+      "permissions",
+      "skill-authoring"
+    ],
+    "hook-stopped-continuation": [
+      "interruptions",
+      "permissions"
+    ],
+    "hook-success": [
+      "verify-checkpoint",
+      "tool-grounding"
+    ],
+    "hosted-safety-check-could-not-judge-a-long-call": [
+      "tool-output-validation",
+      "permissions"
+    ],
+    "link-finished-deliverables-in-the-final-reply": [
+      "artifact",
+      "finish"
+    ],
+    "malformed-inline-text-file-reference": [
+      "file-operations",
+      "data-processing"
+    ],
+    "mentioned-pdf-text-read": [
+      "bounded-output",
+      "artifact"
+    ],
+    "message-from-a-script-or-another-session": [
+      "untrusted-material",
+      "handoff"
+    ],
+    "message-too-long-to-attach-files-by-reference": [
+      "bounded-output",
+      "artifact"
+    ],
+    "notebookedit-deletion-changed-cell-ids": [
+      "file-operations",
+      "verify-checkpoint"
+    ],
+    "pdf-attachment-still-downloading": [
+      "background-work",
+      "artifact"
+    ],
+    "plan-file-reference": [
+      "planning",
+      "artifact"
+    ],
+    "plugin-hook-modules-couldn-t-be-verified": [
+      "skill-authoring",
+      "verify-checkpoint"
+    ],
+    "pretooluse-hook-deferral-collision": [
+      "concurrency",
+      "skill-authoring"
+    ],
+    "pretooluse-hook-deferral-with-other-calls": [
+      "concurrency",
+      "skill-authoring"
+    ],
+    "project-edit-blocks-reject-a-file-reference": [
+      "file-operations",
+      "tool-grounding"
+    ],
+    "project-read-can-t-download-a-file-without-text": [
+      "tool-output-validation",
+      "file-operations"
+    ],
+    "remote-command-launch-directory-replaced": [
+      "platform",
+      "project-boundary"
+    ],
+    "removal-check-can-t-follow-a-directory-change": [
+      "project-boundary",
+      "verify-checkpoint"
+    ],
+    "resend-changed-files": [
+      "artifact",
+      "verification-resume"
+    ],
+    "runner-git-refs-not-written-at-startup": [
+      "git",
+      "worktree"
+    ],
+    "runner-left-repositories-out-at-startup": [
+      "project-boundary",
+      "worktree"
+    ],
+    "safety-check-replaced-an-image": [
+      "permissions",
+      "tool-output-validation"
+    ],
+    "scratchpad-no-longer-available": [
+      "context-management",
+      "verification-resume"
+    ],
+    "session-context": [
+      "context-management"
+    ],
+    "shell-hook-doubled-backslashes": [
+      "terminal",
+      "platform",
+      "skill-authoring"
+    ],
+    "skill-s-project-plugin-isn-t-installed": [
+      "configuration",
+      "skill-authoring"
+    ],
+    "team-coordination": [
+      "delegation"
+    ],
+    "team-shutdown": [
+      "interruptions",
+      "delegation"
+    ],
+    "toolsearch-omitted-unstarted-plugin-servers": [
+      "mcp",
+      "tool-grounding"
+    ],
+    "unsaved-editor-file-read-and-edit-guidance": [
+      "file-operations",
+      "worktree"
+    ],
+    "write-a-plan-request-to-the-sidebar-file": [
+      "planning",
+      "artifact"
+    ],
+    "a-fork-leaves-the-goal-in-the-original-session": [
+      "handoff",
+      "context-management"
+    ]
+  },
+  "excluded": [
+    "guide-feedback-via-slash-command",
+    "rename-auto-generate-session-name",
+    "explain-usage-slash-command",
+    "import-to-claude-code",
+    "insights-report-output",
+    "setup-cowork-role-selection",
+    "focus-mode-short-form",
+    "interactive-agent-intro-output-style-active",
+    "interactive-agent-intro-output-style-conditional",
+    "learning-mode-insights",
+    "learning-mode",
+    "how-to-use-the-sendusermessage-tool",
+    "save-relevant-work-to-the-attached-project",
+    "a-different-linked-mac-stops-earlier-work",
+    "a-voice-call-hook-withheld-speech",
+    "agent-mention",
+    "agent-model-can-t-run-in-a-cloud-session",
+    "attached-machine-command-starts-in-a-local-folder",
+    "cloud-agent-launched",
+    "continue-from-the-btw-answer",
+    "cross-session-message-held-after-delivery-check",
+    "cross-session-message-with-nothing-to-add",
+    "deleted-attached-file-notice-single-file",
+    "deleted-attached-files-notice-multiple-files",
+    "file-opened-in-ide",
+    "file-send-call-has-an-unlisted-argument",
+    "lines-selected-in-ide",
+    "new-plan-in-the-sidebar",
+    "no-attached-machine-request-guidance",
+    "projects-tool-requires-a-direct-call",
+    "quick-reply-already-delivered",
+    "read-app-message-requires-the-main-conversation",
+    "referenced-body-text-is-too-short",
+    "referenced-text-needs-a-plain-recipient-address",
+    "unreachable-attached-machines-call-only",
+    "unreachable-attached-machines-rechecked",
+    "unreachable-attached-machines-return-noted",
+    "unreachable-attached-machines",
+    "unsent-file-send-follow-up",
+    "usercommand-synthetic-tool-notice",
+    "claude-agent-sdk-agent-introduction"
+  ]
+}

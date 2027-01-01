@@ -1,0 +1,11 @@
+{
+  "model": "Xenova/multilingual-e5-small",
+  "revision": "761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+  "modelSha256": "f80102d3f2a1229f387d3c81909990d8945513e347b0eab049f7de3c6f98c193",
+  "commit": "e2eb000e197242a632f20c4933ec8b490c867e8d",
+  "dim": 384,
+  "rows": 3950,
+  "rowHash": "50da8e3deefc5e2e118d22bdd7925a49b038c9ffa0d06efb992b57861d26ed79",
+  "sha256": "a193bb32f91788725bdbde94ab7b6d32263a05d0c4c62de64424c96ded9a7dbf",
+  "encoding": "normalized float32 little endian; E5 passage: title+verified body section; max 384 tokenizer tokens"
+}

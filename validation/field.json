@@ -1,0 +1,91 @@
+[
+  {
+    "title": "Как открыть программно набор вкладок Query Tool в pgAdmin?",
+    "expected": "db",
+    "author": "Alex",
+    "source": "https://ru.stackoverflow.com/questions/1626308"
+  },
+  {
+    "title": "Что означает данный метод?",
+    "expected": "db",
+    "author": "HDMIM1ND",
+    "source": "https://ru.stackoverflow.com/questions/1616292"
+  },
+  {
+    "title": "Как растянуть картинку и на фиксированное меню, и на блок под ним?",
+    "expected": "ui",
+    "author": "reina",
+    "source": "https://ru.stackoverflow.com/questions/1609183"
+  },
+  {
+    "title": "Размерность сайта разная между ручным открытием index.html и через live server VSC",
+    "expected": "ui",
+    "author": "alligoris",
+    "source": "https://ru.stackoverflow.com/questions/1625106"
+  },
+  {
+    "title": "TestSuite не видит тесты, выводит сообшение Empty suite",
+    "expected": "verify",
+    "author": "user605667",
+    "source": "https://ru.stackoverflow.com/questions/1594739"
+  },
+  {
+    "title": "Ошибка запроса к API из Jenkins",
+    "expected": "api",
+    "author": "pbezpal",
+    "source": "https://ru.stackoverflow.com/questions/1610641"
+  },
+  {
+    "title": "Как можно упростить цикл while?",
+    "expected": "performance",
+    "author": "Гейм Диз",
+    "source": "https://ru.stackoverflow.com/questions/1608142"
+  },
+  {
+    "title": "Забиндить стиль по значению дата атрибута",
+    "expected": "ui",
+    "author": "eri",
+    "source": "https://ru.stackoverflow.com/questions/1622041"
+  },
+  {
+    "title": "Организация пагинации \"Load More\" в Next.js",
+    "expected": "ui",
+    "author": "decoil",
+    "source": "https://ru.stackoverflow.com/questions/1622005"
+  },
+  {
+    "title": "Agent Host: npm help unexpectedly opens the default browser",
+    "expected": "debug",
+    "source": "https://github.com/microsoft/vscode/issues/354834"
+  },
+  {
+    "title": "new URL(\"./dir/\", import.meta.url) loses its trailing slash",
+    "expected": "debug",
+    "source": "https://github.com/vitejs/vite/issues/24352"
+  },
+  {
+    "title": "`shell.openExternal` leaks `CHROME_DESKTOP` to the launched browser, so Chromium-based browsers drop custom-scheme redirects",
+    "expected": "debug",
+    "source": "https://github.com/electron/electron/issues/56402"
+  },
+  {
+    "title": "macOS: New windows open almost entirely off-screen when an external monitor is set as the main display",
+    "expected": "debug",
+    "source": "https://github.com/zed-industries/zed/issues/68539"
+  },
+  {
+    "title": "nvim_tabpage_get_win() aborts after nested nvim_win_call()/nvim_buf_call() across tabpages",
+    "expected": "debug",
+    "source": "https://github.com/neovim/neovim/issues/43432"
+  },
+  {
+    "title": "Gitea does not correctly redirect to the \"Git Credential Manager\" address when running on a sub-path",
+    "expected": "debug",
+    "source": "https://github.com/go-gitea/gitea/issues/41067"
+  },
+  {
+    "title": "Subtitles are being extracted to local data dir despite 'save subtitles next to media' being set",
+    "expected": "debug",
+    "source": "https://github.com/jellyfin/jellyfin/issues/18941"
+  }
+]

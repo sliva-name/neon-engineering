@@ -1,0 +1,6 @@
+{
+  "profile": "deep",
+  "promptMode": "full",
+  "intentMode": "guided",
+  "nativeSelection": true
+}

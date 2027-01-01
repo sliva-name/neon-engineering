@@ -1,0 +1,46 @@
+{
+  "mcpServers": {
+    "focus": {
+      "command": "node",
+      "args": [
+        "${PLUGIN_ROOT}/scripts/focus-server.mjs"
+      ],
+      "tools": {
+        "neon_intent": {
+          "eager": false
+        },
+        "neon_status": {
+          "eager": false
+        },
+        "neon_knowledge_candidates": {
+          "eager": false
+        },
+        "neon_knowledge_search": {
+          "eager": false
+        },
+        "neon_knowledge_read": {
+          "eager": false
+        },
+        "neon_knowledge_raw": {
+          "eager": false
+        },
+        "neon_knowledge_accept": {
+          "eager": false
+        },
+        "neon_knowledge_expand": {
+          "eager": false
+        },
+        "neon_event_context": {
+          "eager": false
+        },
+        "neon_full_methods": {
+          "eager": false
+        },
+        "neon_native_select_context": {
+          "eager": true,
+          "background": "off"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,737 @@
+[
+  {
+    "source": "django-rest-framework",
+    "rank": 11,
+    "expected": "api",
+    "hash": "0102e074f035061cc1242118b2e7d60d00077defe54755cfe6c0b5c6d43184ee",
+    "gate": true,
+    "plan": {
+      "goal": "design",
+      "mode": "inspect",
+      "scope": "local",
+      "objectives": [
+        "api"
+      ]
+    },
+    "before": [],
+    "fallback": [],
+    "delivered": [
+      "api",
+      "plan"
+    ]
+  },
+  {
+    "source": "wpf",
+    "rank": 8,
+    "expected": "ui",
+    "hash": "02cf903d6778704506b1cb7bb7b7974342b5239dd0f14211d33b660857ccf787",
+    "gate": true,
+    "plan": {
+      "goal": "research",
+      "mode": "inspect",
+      "scope": "local",
+      "objectives": [
+        "interface"
+      ]
+    },
+    "before": [],
+    "fallback": [],
+    "delivered": [
+      "research",
+      "ui"
+    ]
+  },
+  {
+    "source": "microsoft/terminal",
+    "rank": 21036,
+    "expected": "debug",
+    "hash": "053e56781d1e483bce8b26f34594bfb248109364c31b5363d160bbf7076824c8",
+    "gate": true,
+    "plan": {
+      "goal": "diagnose",
+      "mode": "inspect",
+      "scope": "local",
+      "objectives": []
+    },
+    "before": [],
+    "fallback": [],
+    "delivered": [
+      "debug",
+      "verify"
+    ]
+  },
+  {
+    "source": "mermaid-js/mermaid",
+    "rank": 9426,
+    "expected": "debug",
+    "hash": "075738a571c6b69f087f6d2d04a1ea895bd7386797a6d703dc620fc676c62c6b",
+    "gate": false,
+    "before": [],
+    "fallback": [],
+    "delivered": []
+  },
+  {
+    "source": "pytest",
+    "rank": 3,
+    "expected": "verify",
+    "hash": "080bc45a93c1d281412d9192d11ecca45cad8e318f6011b701faec44420d098f",
+    "gate": false,
+    "before": [
+      "db"
+    ],
+    "fallback": [
+      "db"
+    ],
+    "delivered": [
+      "db"
+    ]
+  },
+  {
+    "source": "django-rest-framework",
+    "rank": 9,
+    "expected": "api",
+    "hash": "080c15b668378ef916d09a5ef2fee3ff89123b98e9aaecc12c46e3133f638845",
+    "gate": false,
+    "before": [
+      "debug",
+      "ui"
+    ],
+    "fallback": [
+      "debug",
+      "ui"
+    ],
+    "delivered": [
+      "debug",
+      "ui"
+    ]
+  },
+  {
+    "source": "mongodb",
+    "rank": 8,
+    "expected": "db",
+    "hash": "0a2b6d49334082088c55a95a68258693dde724e43c1f0aa4239e3ab45c143ded",
+    "gate": false,
+    "before": [
+      "db"
+    ],
+    "fallback": [
+      "db"
+    ],
+    "delivered": [
+      "db"
+    ]
+  },
+  {
+    "source": "mermaid-js/mermaid",
+    "rank": 9456,
+    "expected": "debug",
+    "hash": "0b251c6f6bc732c8184bd446fe31bf2146eb23be6b16009e1e4f36ab14234530",
+    "gate": false,
+    "before": [
+      "debug"
+    ],
+    "fallback": [
+      "debug"
+    ],
+    "delivered": [
+      "debug"
+    ]
+  },
+  {
+    "source": "django-rest-framework",
+    "rank": 8,
+    "expected": "api",
+    "hash": "0b9be767ed3d6a95bf51c4f622aab92769fc47620d578bd1d061fb71e083ce6e",
+    "gate": false,
+    "before": [
+      "debug"
+    ],
+    "fallback": [
+      "debug"
+    ],
+    "delivered": [
+      "debug"
+    ]
+  },
+  {
+    "source": "sqlite",
+    "rank": 10,
+    "expected": "db",
+    "hash": "0eca01fc43b18d7c04b4355ff40032b75d297e51dc8eadee11b1a8b2f163187e",
+    "gate": false,
+    "before": [
+      "db"
+    ],
+    "fallback": [
+      "db"
+    ],
+    "delivered": [
+      "db"
+    ]
+  },
+  {
+    "source": "shadcn-ui/ui",
+    "rank": 13258,
+    "expected": "debug",
+    "hash": "11c9932abe65f5a9fb2afd69d373608f1cee538e89d3ea718571a7ae1a007757",
+    "gate": false,
+    "before": [
+      "debug"
+    ],
+    "fallback": [
+      "debug"
+    ],
+    "delivered": [
+      "debug"
+    ]
+  },
+  {
+    "source": "microsoft/terminal",
+    "rank": 21073,
+    "expected": "debug",
+    "hash": "139c3236e40944840d1d2cf8a2194c202d693c10495fe0d28712db493008fa48",
+    "gate": false,
+    "before": [
+      "debug"
+    ],
+    "fallback": [
+      "debug"
+    ],
+    "delivered": [
+      "debug"
+    ]
+  },
+  {
+    "source": "microsoft/terminal",
+    "rank": 21052,
+    "expected": "debug",
+    "hash": "14e852c2bb75eb2d92bad26df5b51db6fd7d13b2a33c654752586a90c2c74ab1",
+    "gate": true,
+    "plan": {
+      "goal": "diagnose",
+      "mode": "inspect",
+      "scope": "local",
+      "objectives": [
+        "interface"
+      ]
+    },
+    "before": [],
+    "fallback": [],
+    "delivered": [
+      "debug",
+      "ui",
+      "verify"
+    ]
+  },
+  {
+    "source": "pytest",
+    "rank": 12,
+    "expected": "verify",
+    "hash": "18906940c303e6ced5362c67afe9a4f718eec97c3e496d132ad78e4a6abd73dd",
+    "gate": false,
+    "before": [
+      "api",
+      "verify"
+    ],
+    "fallback": [
+      "api",
+      "verify"
+    ],
+    "delivered": [
+      "api",
+      "verify"
+    ]
+  },
+  {
+    "source": "flexbox",
+    "rank": 10,
+    "expected": "ui",
+    "hash": "1e93ca228e4967fedacb322da6c7609d66f56cdad6407330143c9bd3e11522fd",
+    "gate": true,
+    "plan": {
+      "goal": "design",
+      "mode": "inspect",
+      "scope": "local",
+      "objectives": [
+        "interface"
+      ]
+    },
+    "before": [],
+    "fallback": [],
+    "delivered": [
+      "plan",
+      "ui"
+    ]
+  },
+  {
+    "source": "mongodb",
+    "rank": 5,
+    "expected": "db",
+    "hash": "1f398ef227edd0c28fff94650a1afd35b809c9b5a904d34142f82f6343dedd2d",
+    "gate": false,
+    "before": [
+      "db"
+    ],
+    "fallback": [
+      "db"
+    ],
+    "delivered": [
+      "db"
+    ]
+  },
+  {
+    "source": "flexbox",
+    "rank": 12,
+    "expected": "ui",
+    "hash": "254d72f2cd79b3a44e7662af6a219297fae84c6072b8db3a84ce6b9a95df247e",
+    "gate": false,
+    "before": [],
+    "fallback": [],
+    "delivered": []
+  },
+  {
+    "source": "wpf",
+    "rank": 7,
+    "expected": "ui",
+    "hash": "25e538417081f3e0fa589243082758fffca0a1a7bd53b4abfacce449092c31e0",
+    "gate": true,
+    "plan": {
+      "goal": "design",
+      "mode": "inspect",
+      "scope": "local",
+      "objectives": [
+        "interface"
+      ]
+    },
+    "before": [],
+    "fallback": [],
+    "delivered": [
+      "plan",
+      "ui"
+    ]
+  },
+  {
+    "source": "flexbox",
+    "rank": 7,
+    "expected": "ui",
+    "hash": "28dfce13869a7284eeab36cd689955bdaf8078e12f3999e2bc0d1bfe7d20f256",
+    "gate": true,
+    "plan": {
+      "goal": "design",
+      "mode": "inspect",
+      "scope": "local",
+      "objectives": [
+        "interface"
+      ]
+    },
+    "before": [],
+    "fallback": [],
+    "delivered": [
+      "plan",
+      "ui"
+    ]
+  },
+  {
+    "source": "rust-lang/rust-analyzer",
+    "rank": 23823,
+    "expected": "debug",
+    "hash": "2fac62af40bbbb64899aa4ff4555d412d587db0e444e316d4b7f6b48fc974579",
+    "gate": false,
+    "before": [
+      "review",
+      "triage",
+      "verify"
+    ],
+    "fallback": [
+      "review",
+      "triage",
+      "verify"
+    ],
+    "delivered": [
+      "review",
+      "triage",
+      "verify"
+    ]
+  },
+  {
+    "source": "rust-lang/rust-analyzer",
+    "rank": 23822,
+    "expected": "debug",
+    "hash": "3120f5689c29e32588e9ef81dfd8174c4eb7390153441fa89e08f514cf634016",
+    "gate": false,
+    "before": [
+      "debug"
+    ],
+    "fallback": [
+      "debug"
+    ],
+    "delivered": [
+      "debug"
+    ]
+  },
+  {
+    "source": "kubernetes/kubernetes",
+    "rank": 145288,
+    "expected": "debug",
+    "hash": "330bb3d372832e4caffbe70a89b8a6580372de6002db6083d1c2986302e65245",
+    "gate": false,
+    "before": [
+      "debug",
+      "performance"
+    ],
+    "fallback": [
+      "debug",
+      "performance"
+    ],
+    "delivered": [
+      "debug",
+      "performance"
+    ]
+  },
+  {
+    "source": "microsoft/terminal",
+    "rank": 21110,
+    "expected": "debug",
+    "hash": "33d23e694d35bd9406f6d5ee97e7e63c2a6d4040d7f0582323fa53133a14fda8",
+    "gate": true,
+    "plan": {
+      "goal": "diagnose",
+      "mode": "inspect",
+      "scope": "local",
+      "objectives": [
+        "interface"
+      ]
+    },
+    "before": [],
+    "fallback": [],
+    "delivered": [
+      "debug",
+      "ui",
+      "verify"
+    ]
+  },
+  {
+    "source": "wpf",
+    "rank": 12,
+    "expected": "ui",
+    "hash": "357ae1a66b5262dde1713fe7a0a5d0419d34a24d662c1c5ea2f78f1ec69d0d75",
+    "gate": true,
+    "plan": {
+      "goal": "research",
+      "mode": "inspect",
+      "scope": "local",
+      "objectives": [
+        "interface"
+      ]
+    },
+    "before": [],
+    "fallback": [],
+    "delivered": [
+      "research",
+      "ui"
+    ]
+  },
+  {
+    "source": "kubernetes/kubernetes",
+    "rank": 145293,
+    "expected": "debug",
+    "hash": "3af6eb6d4a481ef0c135c3e98ef39dbfab8fad7ca0fa84aa82bd09337543163c",
+    "gate": true,
+    "plan": {
+      "goal": "diagnose",
+      "mode": "inspect",
+      "scope": "local",
+      "objectives": []
+    },
+    "before": [],
+    "fallback": [],
+    "delivered": [
+      "debug",
+      "verify"
+    ]
+  },
+  {
+    "source": "pytest",
+    "rank": 5,
+    "expected": "verify",
+    "hash": "3c35f74b0d04d2050b3f13c885022308bf96bfa50b2e74100d93398b01dbe1dd",
+    "gate": true,
+    "plan": {
+      "goal": "verify",
+      "mode": "inspect",
+      "scope": "local",
+      "objectives": [
+        "configuration"
+      ]
+    },
+    "before": [
+      "verify"
+    ],
+    "fallback": [
+      "verify"
+    ],
+    "delivered": [
+      "config",
+      "verify"
+    ]
+  },
+  {
+    "source": "wpf",
+    "rank": 6,
+    "expected": "ui",
+    "hash": "3fe5f941a470afc37df18d93cca08222befe72a93b1a9d5319696b0d65ba761a",
+    "gate": true,
+    "plan": {
+      "goal": "implementation",
+      "mode": "inspect",
+      "scope": "local",
+      "objectives": [
+        "interface"
+      ]
+    },
+    "before": [],
+    "fallback": [],
+    "delivered": [
+      "ui",
+      "verify"
+    ]
+  },
+  {
+    "source": "wpf",
+    "rank": 3,
+    "expected": "ui",
+    "hash": "40d811960f8a452794fac936419a75813d39d4f594667a5370bc4fa7dec5abb1",
+    "gate": false,
+    "before": [
+      "review",
+      "simplify",
+      "ui"
+    ],
+    "fallback": [
+      "review",
+      "simplify",
+      "ui"
+    ],
+    "delivered": [
+      "review",
+      "simplify",
+      "ui"
+    ]
+  },
+  {
+    "source": "wpf",
+    "rank": 4,
+    "expected": "ui",
+    "hash": "42cbbcce92328c081a2bee9bb9a7fc2e8e0008f02b346e10deb24402bdae9c16",
+    "gate": true,
+    "plan": {
+      "goal": "diagnose",
+      "mode": "inspect",
+      "scope": "local",
+      "objectives": [
+        "interface"
+      ]
+    },
+    "before": [],
+    "fallback": [],
+    "delivered": [
+      "debug",
+      "ui",
+      "verify"
+    ]
+  },
+  {
+    "source": "microsoft/TypeScript",
+    "rank": 66029,
+    "expected": "debug",
+    "hash": "455426e1496ecd1686d728884e49c3f5bcf26a38613d662f42c6ffbcb5e1e201",
+    "gate": false,
+    "before": [
+      "simplify"
+    ],
+    "fallback": [
+      "simplify"
+    ],
+    "delivered": [
+      "simplify"
+    ]
+  },
+  {
+    "source": "shadcn-ui/ui",
+    "rank": 13280,
+    "expected": "debug",
+    "hash": "46757c97730c4d817e497485ca908daba7b8c27a13f34a91ba8b188a97f52358",
+    "gate": false,
+    "before": [
+      "debug"
+    ],
+    "fallback": [
+      "debug"
+    ],
+    "delivered": [
+      "debug"
+    ]
+  },
+  {
+    "source": "mermaid-js/mermaid",
+    "rank": 9366,
+    "expected": "debug",
+    "hash": "46d0ff2c23152ca065e29ee0046ce17b8339ab5ddd88354ebca00e3b966bdd54",
+    "gate": true,
+    "plan": {
+      "goal": "diagnose",
+      "mode": "inspect",
+      "scope": "local",
+      "objectives": [
+        "interface"
+      ]
+    },
+    "before": [],
+    "fallback": [],
+    "delivered": [
+      "debug",
+      "ui",
+      "verify"
+    ]
+  },
+  {
+    "source": "pytest",
+    "rank": 10,
+    "expected": "verify",
+    "hash": "4bc30e983a4f2a619c9d40cd8c08ebd8531212a7e96d5acdeb0e020a425e082e",
+    "gate": false,
+    "before": [
+      "verify"
+    ],
+    "fallback": [
+      "verify"
+    ],
+    "delivered": [
+      "verify"
+    ]
+  },
+  {
+    "source": "kubernetes/kubernetes",
+    "rank": 145337,
+    "expected": "debug",
+    "hash": "4ca97af0d4d893c5e5ad597218ea704b9eea485bb99c57f14479c7e0883ce56d",
+    "gate": true,
+    "plan": {
+      "goal": "diagnose",
+      "mode": "inspect",
+      "scope": "local",
+      "objectives": []
+    },
+    "before": [],
+    "fallback": [],
+    "delivered": [
+      "debug",
+      "verify"
+    ]
+  },
+  {
+    "source": "pytest",
+    "rank": 9,
+    "expected": "verify",
+    "hash": "4ed8bbfe64532eeb3cec8c70cc0187764431b33d9c349df041b41a54a27acec6",
+    "gate": false,
+    "before": [],
+    "fallback": [],
+    "delivered": []
+  },
+  {
+    "source": "sqlite",
+    "rank": 8,
+    "expected": "db",
+    "hash": "50243d07ff7dda5d2a1022718f011510f0cc4c88c23cf3677ec7998990532160",
+    "gate": false,
+    "before": [
+      "db"
+    ],
+    "fallback": [
+      "db"
+    ],
+    "delivered": [
+      "db"
+    ]
+  },
+  {
+    "source": "pytest",
+    "rank": 11,
+    "expected": "verify",
+    "hash": "50feef7d0744209afcd0eeac560f20ffb4dd5b090ab97333fc419a197238dab1",
+    "gate": false,
+    "before": [
+      "db",
+      "verify"
+    ],
+    "fallback": [
+      "db",
+      "verify"
+    ],
+    "delivered": [
+      "db",
+      "verify"
+    ]
+  },
+  {
+    "source": "microsoft/terminal",
+    "rank": 21118,
+    "expected": "debug",
+    "hash": "51bb84ab8a4a820a2dc19255afd2406dc70d124da4dff8add52499416cc0f49d",
+    "gate": false,
+    "before": [
+      "debug"
+    ],
+    "fallback": [
+      "debug"
+    ],
+    "delivered": [
+      "debug"
+    ]
+  },
+  {
+    "source": "flexbox",
+    "rank": 5,
+    "expected": "ui",
+    "hash": "52272b68d7961d7c304062473b9d7b7bd673f1d10d6b213b86b9da694794e58b",
+    "gate": true,
+    "plan": {
+      "goal": "design",
+      "mode": "inspect",
+      "scope": "local",
+      "objectives": [
+        "interface"
+      ]
+    },
+    "before": [],
+    "fallback": [],
+    "delivered": [
+      "plan",
+      "ui"
+    ]
+  },
+  {
+    "source": "sqlite",
+    "rank": 11,
+    "expected": "db",
+    "hash": "528b11fc1576d69a4d9dca2465d170da849dc47cf5d8395e558053b096711a83",
+    "gate": true,
+    "plan": {
+      "goal": "implementation",
+      "mode": "inspect",
+      "scope": "local",
+      "objectives": [
+        "database",
+        "configuration"
+      ]
+    },
+    "before": [],
+    "fallback": [],
+    "delivered": [
+      "config",
+      "db",
+      "verify"
+    ]
+  }
+]

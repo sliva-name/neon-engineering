@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "commit": "e2eb000e197242a632f20c4933ec8b490c867e8d",
+  "decisions": [
+    {
+      "id": "K1001",
+      "previousDecision": "Evaluator of findings against known hindsight labels; placeholders require known bugs and findings. Not a review-time instruction or causal verifier.",
+      "sourceSha256": "a7d23403cf3476bfd70aac1054b15fb614f7e538231f699eb35a81758c0cc028",
+      "adaptedSha256": "b60d4a7e8bca236039fc78b9cf2d800ae0b5d345f6d7939cac41cd2a2f288a10",
+      "condition": "User provides known confirmed bugs and separate review findings and asks to score whether each root cause was captured. Оценить ревью по известным подтверждённым багам и их причинам.",
+      "exclusion": "Ordinary code review without independently confirmed known bugs; do not generate or assume the labels.",
+      "exactEdits": 2
+    },
+    {
+      "id": "K1016",
+      "previousDecision": "Communication style for correction; not a mandatory engineering behavior and can hide minor correction. Host/user preferences prevail.",
+      "sourceSha256": "b091c4965e45593ce75690b738db42876e0a273ac8a82bec76bb221a71215a6a",
+      "adaptedSha256": "88f9141c98e2e33493787f5066586c4b24d3cbd0eb38aba54e9fb1f6673281bf",
+      "condition": "User explicitly asks to correct previous technical answer concisely or assess a contradictory correction from another agent. Исправь предыдущий ответ без лишнего самокопания.",
+      "exclusion": "Do not suppress material errors, requested detailed corrections, or new verification when needed.",
+      "exactEdits": 1
+    },
+    {
+      "id": "K1066",
+      "previousDecision": "REPL batching assumes inexpensive and safe larger reads; not a general rule for Antigravity constrained tool and output budgets.",
+      "sourceSha256": "4cc0e095f8096b6335436eb27fd29afcc8f8a92d686f258ea50a80a886d9109f",
+      "adaptedSha256": "9d71106561650fa4a2db5b6ba4e3f4d578b248a69841ab52f6878e5e40d04e4c",
+      "condition": "Several related independent read-only repository searches or diagnostic reads can be combined safely without state changes. Сгруппировать связанные команды чтения для сокращения вызовов.",
+      "exclusion": "Do not combine writes, fail-sensitive commands, independent checks requiring separate exit codes, or broad sensitive reads.",
+      "exactEdits": 1
+    },
+    {
+      "id": "K1104",
+      "previousDecision": "Local gh credentials/network path may differ from connector; do not assert sign-in or route without observing.",
+      "sourceSha256": "ac27e1fe52cffe07854b4e97ba24d5bc4b4058a5877b8102f44f57d2559f6604",
+      "adaptedSha256": "9204929676a44e970c8e16e60e9e976cae4011baa34abb43107aa1493b3fe805",
+      "condition": "User asks why local GitHub CLI and connected integration differ in sign-in or network access. Сравнить авторизацию локального gh и интеграции GitHub.",
+      "exclusion": "Do not assert that a CLI, credential or connection exists before observing it.",
+      "exactEdits": 1
+    },
+    {
+      "id": "K1187",
+      "previousDecision": "Configured language placeholder only native preference; no guessed language or forced code-comment language contrary to project.",
+      "sourceSha256": "be0701bb76370e97b7bc43f4af747941647332615e17bc5f2fa8c136477aa8b0",
+      "adaptedSha256": "b258cc83cd737d757e418d0a015dffabd7526480b0fa7ecbc5d826c9f690f3b2",
+      "condition": "User explicitly specifies a response language or asks to follow configured response language and preserve code identifiers. Ответить на явно указанном языке, сохранить идентификаторы.",
+      "exclusion": "Do not infer a configured language or override repository conventions for code comments.",
+      "exactEdits": 2
+    },
+    {
+      "id": "K1201",
+      "previousDecision": "Report-only format is specific to one security workflow; use requested format and do not suppress evidence or summary.",
+      "sourceSha256": "e1c5f59ca41a0958df160c68b381d207682e250a8c579dcbebb51f8fa98188a8",
+      "adaptedSha256": "76639ee076f93704650ef7275c317f428349bef1a2761cb80e9e10efb6b731bd",
+      "condition": "User expressly requests only a Markdown security review report with no additional message. Только Markdown-отчёт аудита без дополнительного текста.",
+      "exclusion": "Do not use if user requests a summary, other output format, questions, or if safety requires noting a blocker.",
+      "exactEdits": 0
+    },
+    {
+      "id": "K1222",
+      "previousDecision": "Stepwise collaboration preference only if user explicitly chooses this pacing; forcing every task to stop each step would create second orchestrator and unnecessary turns.",
+      "sourceSha256": "cbd50acf8f680c416c55e3c507157ee9a3b3bbc9b19b097fd67435566fb6c02b",
+      "adaptedSha256": "782359c34ab7ed578b5c3dfa3f1100de56ca5a8afc21ba12b077596c4d035fb6",
+      "condition": "User explicitly requests review and approval after each individual step before any edits. Показывай каждый шаг и жди моего подтверждения.",
+      "exclusion": "Ordinary autonomous tasks or user explicitly authorizes completing without stepwise checks.",
+      "exactEdits": 1
+    },
+    {
+      "id": "K1839",
+      "previousDecision": "NotebookEdit cell IDs reindexing after deletion depends on actual native notebook editor; verify identifiers before edits, no direct verified tool.",
+      "sourceSha256": "dbe7bb2c1614f9238c6074b13def98adef185d18aa5b585f7225a77ee3f0812a",
+      "adaptedSha256": "77b1c88990f96c29dfb042ecb3f51f4e10b5704d60357fc3c4d16aea483cf4f7",
+      "condition": "A native notebook edit actually deleted a cell and tool output indicates remaining cell IDs changed or may be invalid. После удаления ячейки notebook проверить ID.",
+      "exclusion": "No notebook tool or actual deletion/reindexing evidence; do not claim cell IDs changed.",
+      "exactEdits": 1
+    },
+    {
+      "id": "K1956",
+      "previousDecision": "Repeated pending decision and final visibility depend on native channel; K1209 asks precise unresolved question, no duplicate prompt.",
+      "sourceSha256": "6190e970354fdd134b07f899bc83320e56ddfe18e69665cfcaef4fe4f4f985dd",
+      "adaptedSha256": "36dc8512d6b94f4849975542f07acb6f5dfaf4e449177d9aa7750b7d0408a96a",
+      "condition": "A necessary decision remains unanswered and the native UI can hide earlier messages; ask for it clearly in final response. Неотвеченный обязательный вопрос в финальном сообщении.",
+      "exclusion": "No decision is needed, or the user already answered. No extra offers.",
+      "exactEdits": 0
+    }
+  ]
+}
