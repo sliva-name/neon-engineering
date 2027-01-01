@@ -1,3 +1,4 @@
+import {isThreadNotice} from './limits.mjs';
 import {nativeEnabled} from './guided.mjs';
 import fs from 'node:fs';import os from 'node:os';import path from 'node:path';import crypto from 'node:crypto';
 let raw='';for await(const chunk of process.stdin)raw+=chunk;
@@ -5,6 +6,7 @@ const emit=(s)=>process.stdout.write(JSON.stringify(s)+'\n');
 try{
  if(!nativeEnabled()){emit({});process.exit(0);}
  const e=JSON.parse(raw);const type=e.hookEventName??e.hook_event_name;const conversation=e.conversationId??e.session_id;
+ if(type==='PreInvocation'&&isThreadNotice(e.lastUserInput??'')){emit({});process.exit(0);}
  if(typeof conversation!=='string'||!conversation||e.rootConversationId&&e.rootConversationId!==conversation){emit({});process.exit(0);}
  const hash=x=>crypto.createHash('sha256').update(x).digest('hex');
  const dir=process.env.NEON_NATIVE_STATE_DIR||path.join(os.homedir(),'.gemini','config','neon-engineering-native-state');

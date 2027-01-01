@@ -105,7 +105,9 @@ export function selectFull(rule,w,t,{base=knowledgeRoot(),already=[],maxTokens=1
  if(!candidates.length)return null;
  const found=searchKnowledge(queryByEvent[rule]??genericWords(rule),{base,scope:'all',phase:'inspect',limit:24,semantic:false,include:candidates.map(r=>r.id)});
  const ranks=new Map(found.hits.map((x,i)=>[x.id,i]));
- const ordered=candidates.slice().sort((a,b)=>(ranks.get(a.id)??Infinity)-(ranks.get(b.id)??Infinity));
+ // The catalog only breaks ties between already eligible methods.
+ const preferred=new Set(t.catalogEvents??[]);
+ const ordered=candidates.slice().sort((a,b)=>Number(preferred.has(b.id))-Number(preferred.has(a.id))||(ranks.get(a.id)??Infinity)-(ranks.get(b.id)??Infinity));
  for(const r of ordered){
   const p=reviewedFull(r.id,base);if(!p)continue;
   const text='[Neon full method '+p.id+'] Scope and native host permissions take precedence. Example commands are illustrative, not actions to perform by default. No forced MCP, delegation or extra turns.\n\n'+p.body;

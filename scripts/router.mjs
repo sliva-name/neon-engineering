@@ -1,3 +1,5 @@
+import {observePhase,addPhasePages} from './phase-pages.mjs';
+import {beginQuality,qualitySummary,preflight,recordQuality,instruction,finishQuality} from './quality.mjs';
 import {startGuide,guided,observeConsultation,consultationObserved} from './guided.mjs';
 import {knowledgeStatus,searchKnowledge,phaseQuery,knowledgeToolName,parseKnowledgeResult} from './knowledge.mjs';
 import {tasks,record,clearEvidence,reconcile,catalog,availableMethods} from './coverage.mjs';
@@ -13,7 +15,7 @@ import {allowance,configuredProfile,estimate,limits,profileNames,companionLedger
 
 import {explicitFocus} from './focus-observation.mjs';
 import {goalFeatures,excludedFeatures} from './context-observation.mjs';
-import {restrictions} from './limits.mjs';
+import {restrictions,isThreadNotice} from './limits.mjs';
 import {createWorld,beginWorldTurn,sessionWorld,hostWorld,observeWorld,observePreflight,scopeGuard,currentVerification,snapshot,observeReportedCi,currentCi} from './world-state.mjs';
 import {composeWorld,eventModeAvailable,EVENT_MANAGED} from './event-context.mjs';
 import {efficacyDelivery,efficacyObservation,efficacyKnowledge,efficacyPreflight,efficacyFinish,efficacyRetire,efficacyReport,ablationTarget,receiptProbeEnabled} from './efficacy.mjs';
@@ -33,8 +35,8 @@ const readTool = /^(?:read_file|view_file|list_dir|list_directory|grep_search|se
 const checkCommand = /(?:\b(?:npm|pnpm|yarn|bun)\s+(?:run\s+)?(?:test|typecheck|type-check|lint|check|build)(?:\b|:)|\b(?:pytest|vitest|jest|tsc|ruff|mypy|eslint)\b|\b(?:go\s+test|cargo\s+(?:test|check)|dotnet\s+test|mvn\s+(?:test|verify)|gradle\s+(?:test|check)|gradlew\s+(?:test|check)|make\s+(?:test|check)|phpunit|composer\s+(?:test|check)|python\s+-m\s+(?:pytest|unittest)|node\s+--test)\b)/i;
 const riskyCommand = /\b(?:git\s+(?:push|reset|rebase|merge|clean)|rm\s+-[^ ]*r|kubectl\s+(?:apply|delete)|terraform\s+apply|sudo\s+|chmod\s+|curl\s+.*(?:--data|-d)\b)/i;
 function defaultState() {return {version:6,world:createWorld(),turn:null,turnNo:0,delivery:{},pending:[],lastCost:0,injected:{},consumed:0,log:[],events:[],updatedAt:now()};}
-function turnState(inputKey,startSteps,input){
-  const scope=restrictions(input);
+function turnState(inputKey,startSteps,input,cwd){
+  const scope=restrictions(input,cwd);
   return {inputKey,startSteps,explicitFocus:companionMode()?explicitFocus(input):[],contextGoal:companionMode()?goalFeatures(input):[],contextExcluded:companionMode()?excludedFeatures(input):[],...scope,explicitReadOnly:scope.inspectOnly||scope.planOnly,excluded:[],skillReads:[],sent:[],calls:0,
     intent:'unclassified',readOnly:true,tags:[],observed:[],edits:0,checked:false,
     failures:0,continued:false,finished:false,semantic:{state:'requested',attempts:0}};
@@ -67,6 +69,8 @@ function observe(state,e) {
   if(id&&state.events.includes(id))return;
   if(id){state.events.push(id);if(state.events.length>LIMITS.maxEvents)state.events.shift();}
   const observedWorld=observeWorld(state.world,e);
+  if(turn.phaseEnabled&&observedWorld)observePhase(turn,e,observedWorld);
+  if(turn.quality&&observedWorld)recordQuality(turn.quality,e,observedWorld);
   const error=typeof e.error==='string'?Boolean(e.error.trim()):Boolean(e.error);
   const result=typeof e.result==='string'?e.result.slice(0,2500)+'\n'+e.result.slice(-2500):'';
   const failed=Boolean(observedWorld?.result?.failed)||error||e.result?.isError===true||/^Command (?:exited|finished) with (?:exit )?code\s+(?!0\b)-?\d+/im.test(result);
@@ -241,6 +245,16 @@ function knowledgeHint(state,budget,input,unrouted=false){
   return {step:{systemMessage:{systemMessage:reminder,metadata:{source:'neon-engineering',moduleId:'knowledge-'+phase,mode:'knowledge-request',phase}}},cost:n};
 }
 function appendWorld(state,budget,context={}){
+  // Separate hooks may finish in either order. Ignore stale rankings.
+  const t=state.turn;
+  if(t.phaseEnabled&&context.session&&!t.catalogEvents){
+    const dir=process.env.NEON_NATIVE_STATE_DIR||path.join(os.homedir(),'.gemini','config','neon-engineering-native-state');
+    try{
+      const s=JSON.parse(fs.readFileSync(path.join(dir,'s-'+context.session+'.json'),'utf8'));
+      if(s.session===context.session&&!s.finished&&s.inputHash===t.inputKey&&Array.isArray(s.catalog?.events))
+        t.catalogEvents=s.catalog.events.filter(id=>typeof id==='string'&&/^K[0-9]{4}$/.test(id)).slice(0,46);
+    }catch{} // Missing optional ranking leaves event selection unchanged.
+  }
   const e=composeWorld(state,{...budget,perInvocation:companionMode()?budget.perInvocation:Math.floor(budget.perInvocation*.65),maxModules:companionMode()?budget.maxModules:Math.max(3,Math.floor(budget.maxModules/2))},context);
   state.consumed+=e.cost;state.lastCost+=e.cost;
   for(const item of e.logs){const {kind,...rest}=item;log(state,kind,rest);if(kind==='rule-retired')efficacyRetire(state,item.rules);}
@@ -359,7 +373,7 @@ function diagnostics(s,budget){
   const ledger=companionMode()?companionLedger(s,budget):null;
   const rolling=ledger?{perTurn:ledger.perTurn,windowLimit:ledger.windowLimit,windowTurns:ledger.windowTurns,turnUsed:ledger.turnUsed,windowUsed:ledger.windowUsed,turnRemaining:ledger.turnRemaining,windowRemaining:ledger.windowRemaining}:null;
   return {
-    updatedAt:s.updatedAt,turn:s.turnNo,estimatedTokens:s.consumed,modules:Object.keys(s.injected),
+    phasePages:t.phasePages,waitingPages:t.waitingPages,quality:qualitySummary(t.quality),updatedAt:s.updatedAt,turn:s.turnNo,estimatedTokens:s.consumed,modules:Object.keys(s.injected),
     work:{intent:t.intent,readOnly:t.readOnly,editCount:t.edits,checkAttempted:t.checked,failures:t.failures,scopeDenials:t.scopeDenials??0,
       tags:t.tags,observed:t.observed,invocations:t.calls,finished:t.finished},
     budget:{...budget,remaining:ledger?ledger.remaining:Math.max(0,budget.perConversation-s.consumed),
@@ -383,7 +397,10 @@ function transition(state,event,budget=LIMITS,context={}){
   hostWorld(state.world,event);
   const input=typeof event.lastUserInput==='string'?event.lastUserInput:'';
   if(!input.trim()||cancel.test(input.trim()))return {};
-  const key=digest(input);
+  // Bridge child completion notices to the current parent without adopting their text.
+  const notice=isThreadNotice(input);
+  if(notice&&(!state.turn||state.turn.finished||!['PreToolUse','PostToolUse'].includes(event.hookEventName)))return {};
+  const key=notice?state.turn.inputKey:digest(input);
 
   const firstCall=event.hookEventName==='PreInvocation'&&event.invocationNum===0;
   const newStart=firstCall&&state.turn?.calls>0&&(!state.turn.continued||state.turn.finished)&&
@@ -395,7 +412,7 @@ function transition(state,event,budget=LIMITS,context={}){
     if(state.turn)log(state,'turn-end',{intent:state.turn.intent,pending:state.pending});
     state.turnNo++;
     state.contextRetrieval=null;
-    state.turn=turnState(key,Number.isInteger(event.initialNumSteps)?event.initialNumSteps:null,input);
+    state.turn=turnState(key,Number.isInteger(event.initialNumSteps)?event.initialNumSteps:null,input,event.cwd);
     state.turn.efficacyAblation=ablationTarget();
     state.turn.efficacyProbe=receiptProbeEnabled(input,state.turn.explicitReadOnly)&&!state.turn.efficacyAblation;
     beginWorldTurn(state.world,state.turnNo);
@@ -403,6 +420,10 @@ function transition(state,event,budget=LIMITS,context={}){
     if(!state.world.sessionGeneration)state.world.sessionGeneration=1;
     state.turn.intentTrace={pre:0,post:0,otherName:0,toolResults:0};
     state.turn.role=event.rootConversationId?(event.rootConversationId===event.conversationId?'main':'subagent'):'unknown';
+    if(context.quality&&companionMode()&&!/(?:без|не используй) (?:neon|инструмент)|without tools|no tools|do not use neon/iu.test(input)){
+      state.turn.phaseEnabled=true;
+      state.turn.quality=beginQuality(input,state.turn);
+    }
     log(state,'turn-start');
     state.pending=[];state.lastCost=0;
   }
@@ -413,6 +434,7 @@ function transition(state,event,budget=LIMITS,context={}){
     if(typeof tool?.name==='string')traceIntent(state,event,semanticCall(tool.name,tool.args??{}));
     observePreflight(state.world,event);
     const guard=scopeGuard(t,event);if(guard){efficacyPreflight(state,guard);t.scopeDenials=(t.scopeDenials??0)+1;log(state,'scope-denied',{toolKind:state.world.preflight?.kind});return guard;}
+    if(t.quality)return preflight(t.quality,tool)??{};
     return {};
   }
   if(event.hookEventName==='PostToolUse'){observe(state,event);return {};}
@@ -461,6 +483,7 @@ function transition(state,event,budget=LIMITS,context={}){
         t.semantic.state='unrouted';t.semantic.reason??='no-model-choice';
       }
       const {open=[],acceptance={open:[]}}=summary(t,state);
+      if(t.quality){const follow=finishQuality(t.quality,event);if(follow){t.continued=true;return follow;}}
       log(state,'finish-observed',{verification:currentVerification(state.world),open:open.length,criteriaOpen:acceptance.open.length});
       t.finished=true;efficacyFinish(state,t.termination);
       return {};
@@ -512,7 +535,7 @@ function lockFile(file){
   }
   return null; // fail open rather than guessing or duplicating state
 }
-export function route(event,base=cacheRoot()){
+export function route(event,base=cacheRoot(),quality=false){
   if(!event||typeof event!=='object'||!events.has(event.hookEventName)||typeof event.conversationId!=='string'||!event.conversationId||(event.hookEventName!=='SessionStart'&&(typeof event.lastUserInput!=='string'||!event.lastUserInput.trim()||cancel.test(event.lastUserInput.trim()))))return {};
   const folder=path.join(base,digest(event.conversationId));
   fs.mkdirSync(folder,{recursive:true,mode:0o700});
@@ -522,7 +545,16 @@ export function route(event,base=cacheRoot()){
     const f=path.join(folder,'state.json');
     let state=defaultState();
     try {const existing=JSON.parse(fs.readFileSync(f,'utf8'));if(existing.version===6&&existing.injected&&Array.isArray(existing.log)&&Array.isArray(existing.events))state=existing;}catch(e){if(e.code!=='ENOENT')throw e;}
-    const out=transition(state,event,LIMITS,{base,session:digest(event.conversationId)});
+    const out=transition(state,event,LIMITS,{base,session:digest(event.conversationId),quality});
+    if(event.hookEventName==='PreInvocation'&&!isThreadNotice(event.lastUserInput)&&state.turn?.quality){
+      const message=instruction(state.turn.quality);
+      if(message){
+        const cost=estimate(message);
+        state.consumed+=cost;state.lastCost+=cost;
+        (out.injectSteps??=[]).push({systemMessage:{systemMessage:message,metadata:{source:'neon-quality'}}});
+      }
+    }
+    if(event.hookEventName==='PreInvocation'&&!isThreadNotice(event.lastUserInput)&&state.turn?.phaseEnabled&&quality)addPhasePages(state,LIMITS,out);
     state.updatedAt=now();
     const temp=path.join(folder,'state-'+crypto.randomUUID()+'.tmp');
     fs.writeFileSync(temp,JSON.stringify(state)+'\n',{mode:0o600,flag:'wx'});
@@ -629,6 +661,6 @@ if(isMain){
       if(!profileNames.includes(profile)||!args.length){console.error('Usage: --explain [--profile=compact|balanced|deep] [--missing | --simulate JSON] [--after "prior prompt"] "prompt"');process.exitCode=2;}
       else process.stdout.write(JSON.stringify(explain(args.join(' '),profile,after,scenario),null,2)+'\n');
     }
-    else{let input='';for await(const chunk of process.stdin){input+=chunk;if(Buffer.byteLength(input)>8*1024*1024){input='';break;}}process.stdout.write(JSON.stringify(route(JSON.parse(input))));}
+    else{let input='';for await(const chunk of process.stdin){input+=chunk;if(Buffer.byteLength(input)>8*1024*1024){input='';break;}}process.stdout.write(JSON.stringify(route(JSON.parse(input),cacheRoot(),process.argv.includes('--quality')&&process.env.NEON_QUALITY!=='0')));}
   }catch{process.stdout.write('{}');}
 }

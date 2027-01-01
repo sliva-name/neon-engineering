@@ -1,0 +1,247 @@
+✔ specific explicit engineering focus without model selection; casual, conceptual and unrelated prompts abstain (8.61907ms)
+✔ 24 real edit observations trigger one dirty-epoch check reminder; a successful actual check retires it (6.101125ms)
+✔ docs-only, checks forbidden, inspect-only, test mutation, git stage, nonempty diff and benchmark distinguish conditions (3.83244ms)
+✔ similar diff rules select wrapper contract only on concrete added type; local API/UI actions require mutation (1.885118ms)
+✔ rolling allowance is bounded and each new turn has fresh budget after 100 exhausted turns (1.003769ms)
+﹣ replay of user report: many edits, no intent, no repeated state dump or MCP prompt, rule retirement after check (0.081072ms) # SKIP
+﹣ upgraded existing 39999-token session still delivers new rules, with no reset of historical count (0.103541ms) # SKIP
+﹣ report without latest includes all recorded sessions, not only ten (0.080294ms) # SKIP
+✔ every page is discoverable by ID; non-card hits cannot enter the direct list (76.700351ms)
+✔ hybrid document ranking with pinned document vectors, no encoder required (58.762698ms)
+✔ offline lexical routing preserves reference and permission boundaries (49.740998ms)
+✔ Russian tasks return relevant event IDs without offering a commit (4.818132ms)
+✔ observed conditions require specific host signals (0.745211ms)
+✔ quality stage routing, missing source, budget, no repeated delivery (21.47764ms)
+✔ reference result is visible separately and never redeemable (0.948481ms)
+✔ real user-pasted CI report selects two evidence-specific rules before any model intent or shell execution (5.259218ms)
+✔ nonzero make ci chain with explicit coverage gate is failed, never a failed test assertion (5.946961ms)
+✔ reported and observed evidence deduplicate; successful exact rerun only retires its own cause (2.203628ms)
+✔ new code revision retires obsolete failure rules; re-observation activates new evidence (0.675881ms)
+✔ ambiguous compound and precondition failures cannot be treated as code failures (1.018171ms)
+✔ clear test, compiler and environmental failures select separate rules (2.232355ms)
+✔ negative controls: no classification from arbitrary output, masked shell, dry-run, help or unmet coverage without failure marker (3.945912ms)
+✔ changing host cwd retires stale diagnostic facts (0.880428ms)
+﹣ hook lifecycle with pinned corpus delivers exactly two specialized rules without MCP or stop continuation (0.107552ms) # SKIP
+✔ native planner and executor start and finish without mandatory MCP calls, even if no intent/status supplied (25.745288ms)
+✔ reported Executor incident: compound test succeeds and Stop leaves native report untouched (12.531427ms)
+✔ genuinely missing verification or status is observable but cannot force a second Executor turn (2.945616ms)
+✔ Git -C status exit 128 is a probe miss, not a task failure; actual check failure remains a failure (5.774878ms)
+✔ conservative && recognition does not mistake quoted text, shell comments, masked failures, edits, or unknown commands for verification (2.771799ms)
+✔ scope guard still respects explicit read-only requests without taking over final response (1.568205ms)
+✔ broad real audit wording and native phase labels provide intent without forced model call, nonengineering abstains (12.516236ms)
+✔ focus alone, failed reads, web reads and pasted labels do not establish repository context (4.590485ms)
+✔ changing native focus replaces uncorroborated labels and never expands permissions (1.410514ms)
+✔ real native command shape: JSON-wrapped bounded git pipelines are reads but not successful checks (8.602037ms)
+✔ metric evidence requires recognized local sample with numeric result; no repository inference from metrics filter (2.285437ms)
+﹣ live-inspired audit replay: relevant rules selected automatically, no extra MCP, no repeated instruction, verified source receipt, stop returns empty (0.074531ms) # SKIP
+﹣ four contrasting sanitized engineering task replays use rules only after matching actual actions (0.04749ms) # SKIP
+﹣ all auto context cards resolve only reviewed verified references, at most two, and cannot inject a query or a raw page (0.061466ms) # SKIP
+﹣ method choice is not fixed to a card: the active diagnostic focus changes the evidence method without allowing a duplicate (0.115393ms) # SKIP
+﹣ contextual methods are delivered once across cards but every distinct contract retains verified provenance (0.113874ms) # SKIP
+✔ 18 invocations, rejected intent and tool activity retain a precise reason without raw values (187.997777ms)
+✔ invalid optional fields keep only validated explicit skills, options, constraints and partial status (10.092905ms)
+✔ invalid security boundaries and unknown required IDs never select skills (0.313276ms)
+✔ serialized eager args and lazy calls recover, a failed server response never activates (4.607116ms)
+✔ pre-only intent never authorizes or mutates a plan (2.01067ms)
+✔ doctor verifies local MCP and hooks without changing the user cache (1266.71974ms)
+✔ the 0.9.0 cache remains readable without inventing fields absent in old logs (115.185887ms)
+✔ MCP response and hook agree on partial and invalid plans, with no free text echoed (106.092002ms)
+✔ real verification command flags are distinguished from help/version and false shell success (11.410969ms)
+﹣ hook emission is not native reading; only post-emission reads count; normal stop does not prove full application (0.114739ms) # SKIP
+﹣ attempted forbidden mutation contradicts read-only rule even if denied; no Stop continuation (0.088887ms) # SKIP
+﹣ post-edit Python test actually passes on the current revision; only narrow criterion credited (0.078696ms) # SKIP
+﹣ a verified manual source records the tool result, not model attention; no forced calls (0.091585ms) # SKIP
+﹣ ablation removes only chosen complete page and retains event guard and native permissions (0.05251ms) # SKIP
+﹣ host exact receipt is distinct from marker or model self-report, and wrong conversation is rejected (0.043645ms) # SKIP
+✔ independent pair comparison rejects nonblinded or contaminated records; one pair is descriptive (0.90772ms)
+﹣ explicit opt-in random receipt probe is one-shot, hash-only, and fails closed on contaminated public evidence (0.400339ms) # SKIP
+✔ world facts track revisions and not misleading commands (7.690049ms)
+﹣ all event families exact activation set against verified source corpus (0.091067ms) # SKIP
+﹣ original references through real MCP stdio, current conditions and no raw telemetry (0.062442ms) # SKIP
+✔ every one of 2513 pages has a unique audit row, disposition and hash; original content not bundled (4.793306ms)
+﹣ recompute compatibility audit on every verified page and baseline from exact full bodies (0.101566ms) # SKIP
+﹣ invalid corpus, wrong role, no permission, duplicates and insufficient budget abstain (0.057912ms) # SKIP
+﹣ native read-only audit delivers complete reviewed pages, with correct provenance and no forced tools or Stop continuation (0.048869ms) # SKIP
+﹣ ordinary nonengineering prompt receives no dynamic corpus pages (3.351912ms) # SKIP
+﹣ review batch 01 preserves native roles, source trust and permission boundaries (0.103392ms) # SKIP
+﹣ review batch 02 keeps resource access, native permission and source verification scoped (0.0481ms) # SKIP
+﹣ review batches 03 and 04: no unsupported permission, role or event assertions; real cwd changes activate native path method (0.062291ms) # SKIP
+﹣ review batch 05: uncertain check evidence and interrupted effects stay separate (0.079336ms) # SKIP
+﹣ review batches 06-09: native edit conflict and missing check use full scoped instructions (0.110875ms) # SKIP
+﹣ review batches 10-11: similar complete and partial saved-output variants are mutually exclusive (0.056905ms) # SKIP
+﹣ review batches 12-16: scoped methods retain evidence without role impersonation or unsafe browser shortcuts (0.034029ms) # SKIP
+﹣ review batch 17: retained specialized requests never force tool alternatives or weaken native permissions (0.024918ms) # SKIP
+﹣ review batch 18: newly observed diagnostics are not causal proof; file integrity check is scoped (0.022468ms) # SKIP
+﹣ review batches 19-21: actual denial subtype selects one complete native rule and preserves original encoding (0.036061ms) # SKIP
+﹣ review batches 23-27: specialized complete methods preserve applicability, scope and native permissions (0.018893ms) # SKIP
+﹣ review batches 28-32: complete specialized source adaptations are scoped and renderable, never implicitly activated (0.047428ms) # SKIP
+﹣ review batches 33-38: scoped full methods for native configuration, review and authorized Git actions (0.010603ms) # SKIP
+﹣ final corpus review has no unresolved pages, and similar automatic methods use actual scope and evidence (0.009872ms) # SKIP
+✔ guided triggers and output constraints are independent of method selection (14.98016ms)
+✔ chat, explanation, prohibitions, subagents and cancelled work stay out of routing (2.258495ms)
+✔ single hook, real MCP stdio, exact result, private report, scope and nonblocking finish (217.673518ms)
+✔ omission, errors and truncated responses cannot prove delivery or force Stop (12.025965ms)
+✔ owner and output validation, bounded content, no calls for empty plans (1.687447ms)
+✔ a skipped consultation still receives the intended method and output rule with no fake MCP delivery (2.214282ms)
+✔ MCP result selects stages, full bodies drain and a status accounts for every stage (28.942453ms)
+✔ replan replaces provisional domains, is bounded, and clears old statuses (10.727549ms)
+✔ read-only, exclusions and plan mode survive direct, lazy and repeated choices (11.245724ms)
+✔ missing stages trigger only one reminder and edits invalidate prior claims (13.905258ms)
+✔ wrong servers, failed calls, undeclared data and invalid IDs cannot change a plan or persist raw data (3.548654ms)
+✔ real stdio server plus hook processes propagate typed plans and snapshots (835.904898ms)
+✔ deep continues past the old ceiling, stops before the reserve, never exceeds 40k (1272.026192ms)
+✔ a normal early Stop can remind once, a valid late choice can still route (13.240227ms)
+✔ missing MCP, legacy focus, cancellation and repeated hooks never guess (27.406422ms)
+✔ events for another message or a closed turn cannot seed a plan (7.573514ms)
+✔ tool events cannot add domains even with repeated failures and plan context (28.596989ms)
+✔ failed MCP never promotes the proposed IDs and Stop does not loop (3.110527ms)
+✔ status rejects contradictory or empty snapshots (0.141486ms)
+✔ skill read events are recorded only for known files and successful reads (3.073916ms)
+✔ the first nonempty plan loads the baseline once, including after a clarification (9.002077ms)
+✔ reading an installer and running a test do not change the specialist list (9.615216ms)
+✔ no events and bare or fabricated done cannot close a diagnosis (12.634501ms)
+✔ unit success and target attestation alone cannot close installed entry (18.208888ms)
+✔ direct execution requires fresh explicit attestation and edits reset evidence (13.637605ms)
+✔ missing output, failed command, mixed test result and echo do not count as a run (13.067105ms)
+✔ focus revision activates only requested methods and resets prior evidence (13.690069ms)
+✔ plan mode reports planned steps only, no execution implied (7.58608ms)
+✔ forbidden tests stay blocked and foreign check ids cannot enter a snapshot (9.662695ms)
+✔ the full cleanup plan has traceable procedures from the frozen source sample (9.354698ms)
+✔ development entry or a test binary cannot attest to an installed build (12.873049ms)
+✔ Antigravity toolSummary is discarded for direct and wrapped hook calls, without weakening validation (5.308893ms)
+✔ real MCP stdio accepts only toolSummary transport metadata, still rejects extra or invalid fields (114.974757ms)
+✔ missing corpus cannot pretend to retrieve source text (3.095128ms)
+✔ MCP validates queries and forbids arbitrary paths, unknown IDs and extra keys (1.294773ms)
+✔ malformed telemetry and unrelated tool names cannot report retrieved sources (0.970191ms)
+✔ invalid or incomplete corpus import is atomic and private (2.589159ms)
+﹣ full pinned corpus verifies all pages and contains actual retrieved chunks (0.124292ms) # SKIP
+﹣ actual phase routing and retrieval telemetry distinguish candidate selection and reads (0.267565ms) # SKIP
+﹣ real corpus MCP stdio protocol returns bounded source content (0.631387ms) # SKIP
+﹣ full import, checksum mismatch and symlink protection on actual corpus (0.083221ms) # SKIP
+﹣ real corpus MCP ignores toolSummary only; other unknown arguments remain invalid (0.060746ms) # SKIP
+✔ only the requested skill is delivered — neon-triage (11.529123ms)
+✔ only the requested skill is delivered — neon-architecture (2.292381ms)
+✔ only the requested skill is delivered — neon-review (1.339882ms)
+✔ only the requested skill is delivered — neon-security (7.43642ms)
+✔ only the requested skill is delivered — neon-debug (1.27361ms)
+✔ only the requested skill is delivered — neon-plan (1.262042ms)
+✔ only the requested skill is delivered — neon-simplify (1.123852ms)
+✔ only the requested skill is delivered — neon-performance (1.035279ms)
+✔ only the requested skill is delivered — neon-db (1.230957ms)
+✔ only the requested skill is delivered — neon-api (1.037527ms)
+✔ only the requested skill is delivered — neon-ui (1.164379ms)
+✔ only the requested skill is delivered — neon-verify (1.034311ms)
+✔ only the requested skill is delivered — neon-config (1.098449ms)
+✔ only the requested skill is delivered — neon-release (1.226121ms)
+✔ only the requested skill is delivered — neon-research (1.10405ms)
+✔ only the requested skill is delivered — neon-context (1.003932ms)
+✔ only the requested skill is delivered — neon-workflow (1.095339ms)
+✔ no local routing across casual.tsv (45.167597ms)
+✔ no local routing across fresh.tsv (20.012725ms)
+✔ no local routing across unseen.tsv (15.687213ms)
+✔ no local routing across check.tsv (15.405204ms)
+✔ same ambiguous text, four different decisions, no implicit stages (2.380133ms)
+✔ CLI distinguishes missing, simulation and awaiting without guessing (1240.508005ms)
+✔ a broad goal alone cannot smuggle an unselected quality checklist into a narrow plan (1.539096ms)
+✔ all positive specialist plans receive the baseline first, empty plans never do (8.992453ms)
+✔ every page is accounted for, with valid bidirectional links and stable IDs (16.367124ms)
+✔ all optional methods require explicit selection of both the owner and the action (6.191741ms)
+✔ scoped delivery for neon-triage (23.591308ms)
+✔ scoped delivery for neon-architecture (7.826265ms)
+✔ scoped delivery for neon-review (6.84001ms)
+✔ scoped delivery for neon-security (18.691163ms)
+✔ scoped delivery for neon-debug (9.576601ms)
+✔ scoped delivery for neon-plan (11.078404ms)
+✔ scoped delivery for neon-simplify (4.340159ms)
+✔ scoped delivery for neon-performance (5.88303ms)
+✔ scoped delivery for neon-db (4.470686ms)
+✔ scoped delivery for neon-api (4.957436ms)
+✔ scoped delivery for neon-ui (4.753937ms)
+✔ scoped delivery for neon-verify (5.103411ms)
+✔ scoped delivery for neon-config (6.76219ms)
+✔ scoped delivery for neon-release (6.239966ms)
+✔ scoped delivery for neon-research (6.602943ms)
+✔ scoped delivery for neon-context (4.552508ms)
+✔ scoped delivery for neon-workflow (8.143175ms)
+✔ reassessment lists options without silently expanding, excludes old vetoes and clears old snapshots (8.713251ms)
+✔ an optional action cannot be closed with a core-only report (3.032605ms)
+✔ full schema including lazy MCP arguments fits the parser without accepting foreign IDs (130.029501ms)
+✔ task outcomes and procedure coverage remain separate, new edits invalidate both (8.11375ms)
+✔ criteria are contiguous opaque IDs, no prose or contradictory reporting (6.56718ms)
+✔ browser action is distinct from a generic test, and informational commands do not count as runs (12.372143ms)
+✔ even a maximally populated and impractical plan remains budget bounded (38.433289ms)
+✔ a clarification can identify its question, never activates coverage or a skill (1.691607ms)
+✔ stdio prompts for one concrete gap review, keeps clarifications inactive and chat clean (171.064691ms)
+✔ real repository: failing regression → same test passes → review actual diff (467.529099ms)
+✔ failed infrastructure and unrelated test do not establish red/green (18.264991ms)
+✔ performance baseline and comparable benchmark required (4.343874ms)
+✔ refactor requires characterization, no fake green on lint or empty suite (4.071896ms)
+✔ one continuation only and no interference on cancel (2.857005ms)
+✔ isolated opt out and read-only tasks (11.9209ms)
+✔ two unrelated reads and repeated attempts cannot satisfy search hits (3.056265ms)
+✔ refactor and optimize a real lookup, preserve both consumers and measure (1627.252439ms)
+ℹ lookup fixture (integer IDs) 177.77 ms → 3.01 ms
+✔ host JSON via configured CLI works with stdout exit suffix and native file paths (1488.810442ms)
+✔ raw task API has no preselected skill/goal or handcrafted query parameters; invalid selection fails closed (2.779844ms)
+﹣ verified raw retrieval and exact quotation gate, empty acceptance, invalid quotes, replay protection (0.246734ms) # SKIP
+✔ field sample: whitespace changes in prose do not change gate, permission or skills (142.537828ms)
+✔ read-only survives whitespace variation and an incorrect change plan (28.245703ms)
+✔ all prompts stay unclassified and read-only before a validated model choice (4.969027ms)
+✔ semantic vetoes survive subsequent calls, SQL observations and reordered lists (15.980838ms)
+✔ a quoted prohibition cannot silently delete the chosen skill (0.952116ms)
+✔ an opted-out domain never selects unrelated verification (1.293525ms)
+✔ clarification between two classification calls cannot reset read-only (10.880534ms)
+✔ reordered objective sets do not consume a revision or clear progress (5.132173ms)
+✔ all goals, modes and scopes require an explicit choice, and exclusions never add a skill (83.916036ms)
+✔ all observed states respect limits across profile-specific long event sequences (85.584181ms)
+✔ local preservation constraints do not veto specifically authorized fixes (5.539151ms)
+✔ ordinary greeting requests semantic classification, cancellation and blank input skip (8.37553ms)
+✔ preinvocation injects actual model-selected envelopes and caps module count (13.910612ms)
+✔ conversation-wide dedup survives repeated prompt, new tasks and a new process (11.271793ms)
+✔ different agent conversations isolate state even with same root (1.38019ms)
+✔ source code review triggers staged independent verification instructions (10.376394ms)
+✔ sensitive raw data never copied into output or local cache (14.033622ms)
+✔ after edit adds checklist and only one normal continuation (3.524123ms)
+✔ verification attempt (even failed) stops forced continuation and does not claim pass (9.572544ms)
+✔ new edit invalidates check attempt (2.614952ms)
+✔ new turn identical input resets evidence but dedup persists (3.390369ms)
+✔ tool event duplication is idempotent (3.652641ms)
+✔ never continue for cancellation, limits, background activity, error or nested continuation (3.575147ms)
+✔ explicit no tests and read-only review or plan never force continuation (10.73859ms)
+✔ failed edits and general conversational turns never force work (3.078208ms)
+✔ observed path types cannot activate specific skills without saving paths (6.862478ms)
+✔ shell edit heuristic and recognized checks (3.432526ms)
+✔ multiple distinct failures activate retry budget (8.902844ms)
+✔ MCP and browser observations trigger local fixed guidance (5.294643ms)
+✔ bounded budget and per-task baseline without duplicate specialist guidance (22.303054ms)
+✔ module metadata integrity and all injected texts are original fixed library entries (0.258914ms)
+✔ hook subprocess returns valid JSON and fails open for bad stdin (396.968219ms)
+✔ directory lock prevents duplicate injection if another hook holds it (243.816338ms)
+✔ folder exclusion permits target writes but keeps excluded directory closed (26.023834ms)
+✔ plan is writable but code and unrelated docs remain blocked (9.967469ms)
+✔ parent writable scope survives BB completion (4.208837ms)
+✔ parent read-only survives BB completion without quoted restrictions (1.847365ms)
+✔ quoted reports and code samples are not global vetoes (5.566827ms)
+✔ default plan, named deliverable and explicit veto (9.007088ms)
+✔ scoped veto never swallows an independent global directive (3.606707ms)
+✔ quoted path with spaces and sibling prefix (1.4377ms)
+✔ quality preflight still applies independently after local exclusions (2.004903ms)
+✔ embedding accepts only finite normalized vectors with pinned dimension (1.02479ms)
+✔ explicitly disabled dense model uses honest lexical fallback readiness (0.147149ms)
+﹣ actual local multilingual model and repeat query worker (0.28958ms) # SKIP
+✔ actual live-inspired native read-only command no longer denied or misreported as a code edit or verification (27.118973ms)
+✔ persistent redirects and recognized mutations remain denied, even after read commands or fd duplication (2.418968ms)
+✔ unknown shell stays unknown: no permission or successful test assumed (0.374049ms)
+✔ all manual methods have explicit effect classification; unreviewed sources cannot be selected (2.934766ms)
+﹣ whole verified methods instead of snippets, exact scope and similar variant, no padding (0.106332ms) # SKIP
+﹣ tampered source cannot be returned as a reviewed full method (0.083415ms) # SKIP
+﹣ native MCP stdio lookup and hook report distinguish full source from excerpt without raw query/body retention (0.048094ms) # SKIP
+﹣ actual local multilingual encoder selects full adapted method and abstains for unrelated requests (0.09186ms) # SKIP
+ℹ tests 238
+ℹ suites 0
+ℹ pass 191
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 47
+ℹ todo 0
+ℹ duration_ms 14868.364506

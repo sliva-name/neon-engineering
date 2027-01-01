@@ -74,4 +74,4 @@ if ! mv -- "$stage" "$dest"; then
 fi
 echo "Installed: $dest"
 if [[ -n "$backup" ]]; then echo "Previous copy: $backup"; fi
-echo 'Open Plugins > Installed in Antigravity App, check version 0.20.0 (guided.3-native.2), start a new local conversation.'
+echo 'Open Plugins > Installed in Antigravity App, check version 0.21.1 (quality), start a new local conversation.'

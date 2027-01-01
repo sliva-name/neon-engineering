@@ -148,7 +148,7 @@ export function composeWorld(state,budget,context={}){
   if(estimate(prefix)+refReserve+(contextCard(x.c)?85:0)>remaining()||steps.length>=Math.min(4,budget.maxModules)){pending.push({rule:x.c.id,reason:'budget'});continue;}
   const deliveredMethods=Object.values(w.delivered).flatMap(d=>d.methods??[]);
   const fullGroups=Object.values(w.delivered).flatMap(d=>d.fullPrompt?[d.fullPrompt.group,...d.fullPrompt.covers]:d.efficacyAblation?[d.efficacyAblation.group,...(d.efficacyAblation.covers??[])]:[]);
-  const selectedFull=selectFull(x.c.id,w,t,{base:corpusBase,already:[...fullGroups,...deliveredMethods],maxTokens:Math.max(0,remaining()-estimate(prefix)-refReserve-36)});
+  const selectedFull=selectFull(x.c.id,w,t,{base:corpusBase,already:[...fullGroups,...deliveredMethods,...(t.phasePages??[]).flatMap(p=>[p.group,...p.covers])],maxTokens:Math.max(0,remaining()-estimate(prefix)-refReserve-36)});
   const withheld=selectedFull&&t.efficacyAblation===selectedFull.id?Object.fromEntries(Object.entries(selectedFull).filter(([k])=>k!=='text')):null;
   const full=withheld?null:selectedFull;
   // Ablate only the selected complete advisory page, never the native scope

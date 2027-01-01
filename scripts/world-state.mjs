@@ -1,3 +1,4 @@
+import {fileScope} from './limits.mjs';
 // Observed state of a single conversation. No user prose, raw command, raw path,
 // tool output or credential is persisted. Hashes are local identity hints only.
 import crypto from 'node:crypto';
@@ -145,4 +146,8 @@ export function observeWorld(w,e){
 export function currentVerification(w){return w.verification?.revision===w.revision&&w.verification.turn===w.turn?w.verification.status:'not-current';}
 export function snapshot(w,t){return {turn:w.turn,generation:w.sessionGeneration,phase:w.phase,mode:t.semantic?.revision?t.semantic.effectiveMode:'unknown',revision:w.revision,modifiedThisTurn:w.revision>w.turnStartRevision,verification:currentVerification(w),readObserved:w.readCount>0,reviewDiffCurrent:w.diff?.revision===w.revision,failed:w.lastFailure?{kind:w.lastFailure.kind,status:w.lastFailure.status,...(w.lastFailure.cause?{cause:w.lastFailure.cause}:{})}:null,active:w.active,ci:currentCi(w).map(({kind,family,source})=>({kind,family,source})),unattributed:w.unattributed?{kind:w.unattributed.kind,exit:w.unattributed.exit}:null};}
 export function observePreflight(w,e){updateHost(w,e);const t=classifyTool(e.toolCall);if(t.kind==='neon')return;const seq=++w.seq;if(t.risky)w.sensitive={seq,kind:t.kind,outcome:'proposed'};if(t.gitCommit)w.git={seq,outcome:'proposed'};w.preflight={seq,kind:t.kind,mutation:t.mutates};}
-export function scopeGuard(t,e){const tool=classifyTool(e.toolCall);if(t.explicitReadOnly===true&&tool.mutates)return {decision:'deny',reason:'Neon: this task explicitly requests read-only/plan-only work. The proposed tool is a recognized mutation. No permission is granted; request a change in scope if needed.'};return null;}
+export function scopeGuard(t,e){const tool=classifyTool(e.toolCall);if(!tool.mutates)return null;
+ const scope=fileScope(t,e);
+ if(scope==='excluded')return {decision:'deny',reason:'Neon: target is in a directory explicitly excluded from edits.'};
+ if(scope==='plan')return null;
+ if(t.explicitReadOnly===true)return {decision:'deny',reason:'Neon: this task explicitly requests read-only/plan-only work. The proposed tool is a recognized mutation. No permission is granted; request a change in scope if needed.'};return null;}

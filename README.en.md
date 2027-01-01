@@ -1,4 +1,4 @@
-# Neon Engineering 0.20.0 preview
+# Neon Engineering 0.21.1 preview
 
 Community Antigravity App plugin combining guided engineering methods and dynamic selection of complete compatibility-reviewed instruction pages. Local multilingual retrieval, model-selected applicability, no external embedding API, no permission grants and no blocking Stop hook.
 
@@ -18,7 +18,7 @@ The installer verifies the pinned corpus, backs up an existing plugin, and prese
 
 2,513 indexed corpus pages; 290 directly selectable complete methods, 245 conditional methods, 15 baseline pages, 50 event instructions, 34 prepared but deferred, and 1,879 reference/schema/alternative/host-specific pages. Conditional methods must not be interpreted as verified host facts. All 569 compiled method bodies and the search index are hash-checked.
 
-Local regression: 166 passed, 47 intentionally skipped with the minimal installer test environment; 9 targeted conditional retrieval/delivery contracts and previous native contracts passed. Two live Gemini Neon High checks selected new complete pages; actual result bodies were verified using hashes. These checks do not prove general model accuracy or performance superiority.
+Local installer suite: 191 passed, 47 skipped. Full corpus and live E5 checks were unavailable for this build.
 
 ```bash
 node ~/.gemini/config/plugins/neon-engineering/scripts/native-report.mjs --latest

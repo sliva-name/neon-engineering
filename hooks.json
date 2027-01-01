@@ -4,7 +4,7 @@
     "PreInvocation": [
       {
         "type": "command",
-        "command": "node ./scripts/router.mjs",
+        "command": "node ./scripts/router.mjs --quality",
         "timeout": 5
       }
     ],
@@ -14,7 +14,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node ./scripts/router.mjs",
+            "command": "node ./scripts/router.mjs --quality",
             "timeout": 5
           }
         ]
@@ -23,14 +23,14 @@
     "Stop": [
       {
         "type": "command",
-        "command": "node ./scripts/router.mjs",
+        "command": "node ./scripts/router.mjs --quality",
         "timeout": 5
       }
     ],
     "SessionStart": [
       {
         "type": "command",
-        "command": "node ./scripts/router.mjs",
+        "command": "node ./scripts/router.mjs --quality",
         "timeout": 5
       }
     ],
@@ -40,7 +40,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node ./scripts/router.mjs",
+            "command": "node ./scripts/router.mjs --quality",
             "timeout": 5
           }
         ]

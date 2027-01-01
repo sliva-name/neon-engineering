@@ -2,8 +2,8 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "neon-engineering",
   "displayName": "Neon Engineering",
-  "version": "0.20.0",
-  "description": "Hybrid guided.3 with verified complete-page selection and conditional-method catalog; no permission grants.",
+  "version": "0.21.1",
+  "description": "Hybrid with evidence checks before implementation and bounded final review.",
   "suggestedPrompts": [
     "/neon-plan Design a minimal, reversible solution before editing.",
     "/neon-review Review changes for proven regressions.",
